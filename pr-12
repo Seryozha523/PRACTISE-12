@@ -1,0 +1,90 @@
+public class Calculator
+{
+    public static double Add(double a, double b) => a + b;
+    public static double Subtract(double a, double b) => a - b;
+    public static double Multiply(double a, double b) => a * b;
+    
+    public static double Divide(double a, double b)
+    {
+        if (b == 0)
+        {
+            Console.WriteLine("Ошибка: деление на ноль!");
+            return double.NaN;
+        }
+        return a / b;
+    }
+}
+
+public class ProgramConfig
+{
+    public const string Version = "1.0";
+    public const string Developer = "Тихонов";
+    
+    public static void PrintInfo()
+    {
+        Console.WriteLine($"Версия: {Version}");
+        Console.WriteLine($"Разработчик: {Developer}");
+    }
+}
+
+public class ObjectCounter
+{
+    private static int _count;
+    
+    public ObjectCounter() => _count++;
+    
+    public static void PrintCount() => Console.WriteLine($"Создано объектов: {_count}");
+}
+
+public class Book
+{
+    private readonly string _isbn;
+    
+    public Book(string isbn, string title, string author)
+    {
+        _isbn = isbn;
+        Title = title;
+        Author = author;
+    }
+    
+    public string Title { get; set; }
+    public string Author { get; set; }
+    
+    public void PrintInfo() => Console.WriteLine($"ISBN: {_isbn}, Название: {Title}, Автор: {Author}");
+}
+
+public class Settings
+{
+    private static readonly string ConfigPath;
+    
+    static Settings()
+    {
+        ConfigPath = "C:/ProgramData/MyApp/config.json";
+    }
+    
+    public static void PrintConfigPath() => Console.WriteLine(ConfigPath);
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        // Тестирование Calculator
+        Console.WriteLine("5 + 3 = " + Calculator.Add(5, 3));
+        Console.WriteLine("5 / 0 = " + Calculator.Divide(5, 0));
+        
+        ProgramConfig.PrintInfo();
+        
+        ObjectCounter.PrintCount();
+        new ObjectCounter();
+        new ObjectCounter();
+        ObjectCounter.PrintCount();
+        
+        var book = new Book("978-3-16-148410-0", "CLR via C#", "Джеффри Рихтер");
+        book.PrintInfo();
+        
+        Settings.PrintConfigPath();
+        
+        Console.ReadLine();
+    }
+}
